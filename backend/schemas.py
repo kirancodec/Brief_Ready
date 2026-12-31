@@ -1,30 +1,31 @@
+from typing import Literal
+
 from pydantic import BaseModel, Field
 
 
 class AnalyzeRequest(BaseModel):
-    document_text: str = Field(..., min_length=1, description="Source document or brief text")
-    focus: str = Field(default="general", description="Optional review focus (e.g., risks, gaps, clarity)")
+    document_text: str = Field(
+        ...,
+        min_length=1,
+        max_length=10000,
+        description="The original project request",
+    )
+    focus: Literal["general", "risks", "metrics"] = "general"
 
 
-class IssueItem(BaseModel):
-    id: str
+class EvidenceItem(BaseModel):
+    text: str
     quote: str
-    issue: str
-    suggestion: str
-    verified: bool = False  # True if the quote literally exists in the source text
+
+
+class UnclearItem(EvidenceItem):
+    reason: str
 
 
 class AnalyzeResponse(BaseModel):
     summary: str
-    issues: list[IssueItem]
-
-
-class ResolveRequest(BaseModel):
-    document_text: str
-    quote: str
-    suggestion: str
-
-
-class ResolveResponse(BaseModel):
-    updated_text: str
-    applied: bool
+    confirmed: list[EvidenceItem] = Field(default_factory=list)
+    unclear: list[UnclearItem] = Field(default_factory=list)
+    missing: list[str] = Field(default_factory=list)
+    deliverables: list[EvidenceItem] = Field(default_factory=list)
+    questions: list[str] = Field(default_factory=list)

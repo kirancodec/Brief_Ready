@@ -13,3 +13,17 @@ Transforming vague project requests into clear briefs, missing details and clien
      npm run dev
 5. API endpoints summary (POST /api/analyze, POST /api/resolve).
 6. Deployment notes (Render for backend, Vercel for frontend) and a reminder never to commit .env files or API keys.
+
+## Deploy the backend to Render
+
+The root `render.yaml` defines the Python API service. Create or update a Render
+Blueprint connected to this repository to apply it. For an existing service that
+is not managed as a Blueprint, use these settings:
+
+- Root Directory: `backend`
+- Build Command: `pip install -r requirements.txt`
+- Start Command: `uvicorn main:app --host 0.0.0.0 --port $PORT`
+- Health Check Path: `/health`
+
+Set `GEMINI_API_KEY` in the Render service's environment variables. Do not commit
+the key to the repository.

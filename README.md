@@ -27,3 +27,7 @@ is not managed as a Blueprint, use these settings:
 
 Set `GEMINI_API_KEY` in the Render service's environment variables. Do not commit
 the key to the repository.
+
+The root `package.json` also supports a Render service still using `yarn install`
+and `yarn start`: it installs the Python requirements and launches the API.
+Prefer the Python Blueprint configuration above for new services.
